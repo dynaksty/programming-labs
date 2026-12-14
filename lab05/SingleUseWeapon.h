@@ -1,5 +1,4 @@
-#ifndef SINGLE_USE_WEAPON_H
-#define SINGLE_USE_WEAPON_H
+#pragma once
 
 #include "Weapon.h"
 
@@ -14,5 +13,3 @@ public:
     bool IsUsed() const;
     void Attack() override;
 };
-
-#endif

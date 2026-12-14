@@ -1,5 +1,4 @@
-#ifndef MAGIC_WEAPON_H
-#define MAGIC_WEAPON_H
+#pragma once
 
 #include "Weapon.h"
 
@@ -16,5 +15,3 @@ public:
     int GetDamage() const override;
     void Attack() override;
 };
-
-#endif

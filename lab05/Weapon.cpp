@@ -15,6 +15,12 @@ Weapon::~Weapon() {
               << ", тип: " << static_cast<int>(type) << std::endl;
 }
 
+void Weapon::Print() const {
+    std::cout << "Название: " << name
+              << ", урон: " << GetDamage()
+              << ", вес: " << weight << std::endl;
+}
+
 const std::string& Weapon::GetName() const {
     return name;
 }

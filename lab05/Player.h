@@ -1,5 +1,4 @@
-#ifndef PLAYER_H
-#define PLAYER_H
+#pragma once
 
 #include <iostream>
 #include <string>
@@ -14,5 +13,3 @@ struct Player {
                   << ", пароль: " << password << std::endl;
     }
 };
-
-#endif

@@ -1,5 +1,4 @@
-#ifndef CHARACTERISTIC_H
-#define CHARACTERISTIC_H
+#pragma once
 
 #include "Weapon.h"
 
@@ -11,5 +10,3 @@ public:
     explicit Characteristic(int strength);
     int GetDamage(const Weapon& weapon) const;
 };
-
-#endif

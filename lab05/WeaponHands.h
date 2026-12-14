@@ -1,7 +1,5 @@
-#ifndef WEAPON_HANDS_H
-#define WEAPON_HANDS_H
+#pragma once
 
-// Шаблон с двумя независимыми типами данных.
 template <typename LeftType, typename RightType>
 class WeaponHands {
 private:
@@ -29,5 +27,3 @@ public:
         right = value;
     }
 };
-
-#endif
