@@ -5,7 +5,6 @@
 
 using namespace std;
 
-// Суммирование элементов массива: end указывает за последний элемент.
 int sumArray(const int* begin, const int* end) {
     int sum = 0;
     for (const int* ptr = begin; ptr != end; ++ptr) {
@@ -14,20 +13,16 @@ int sumArray(const int* begin, const int* end) {
     return sum;
 }
 
-// Функция сложения двух чисел.
 int add(int a, int b) {
     return a + b;
 }
 
-// Функция вычитания двух чисел.
 int subtract(int a, int b) {
     return a - b;
 }
 
-// Тип указателя на функцию, принимающую два int и возвращающую int.
 using Operation = int (*)(int, int);
 
-// Выбор функции по знаку операции.
 Operation getOperation(char sign) {
     if (sign == '+') {
         return &add;
@@ -35,7 +30,7 @@ Operation getOperation(char sign) {
     if (sign == '-') {
         return &subtract;
     }
-    return nullptr; // Неизвестный знак операции.
+    return nullptr;
 }
 
 int main() {
@@ -43,46 +38,42 @@ int main() {
     SetConsoleOutputCP(CP_UTF8);
 #endif
 
-    // Задание 1. Указатели.
     cout << "--- Задание 1 ---\n";
 
-    int value = 10;
+    int value = 25;
     int* ptr = &value;
 
     cout << "Адрес переменной: " << ptr << endl;
     cout << "Адрес самого указателя: " << &ptr << endl;
     cout << "Значение по адресу: " << *ptr << endl;
 
-    *ptr = 25; // Изменяем переменную разыменованием указателя.
+    *ptr = 10;
     cout << "Новое значение value: " << value << endl;
 
-    int array[] = {1, 2, 3, 4, 5};
-    int* arrayPtr = array; // Указатель на первый элемент массива.
+    int array[] = {20, 5, 7, 3};
+    int size = sizeof(array) / sizeof(array[0]);
+    int* end = array + size;
 
     cout << "Элементы массива: ";
-    for (int i = 0; i < 5; ++i) {
-        cout << *(arrayPtr + i) << ' ';
+    for (int* p = array; p != end; ++p) {
+        cout << *p << ' ';
     }
     cout << endl;
 
     int number = 5;
-    int* const constPtr = &number; // Адрес неизменяем, значение изменяемо.
+    int* const constPtr = &number;
 
     cout << "До изменения number = " << number << endl;
     *constPtr = 15;
     cout << "После изменения number = " << number << endl;
 
-    // Намеренная ошибка: нельзя присвоить константному указателю новый адрес.
-    // При обычной сборке строка отключена. Проверка: make pointer-check.
 #ifdef CHECK_CONST_POINTER_ERROR
     constPtr = &value;
 #endif
 
-    // Задание 2. Указатели на массивы и функции, динамическая память.
     cout << "\n--- Задание 2 ---\n";
 
-    // Передаем указатель на первый элемент и указатель за последний элемент.
-    cout << "Сумма массива: " << sumArray(array, array + 5) << endl;
+    cout << "Сумма массива: " << sumArray(array, end) << endl;
 
     Operation operation = getOperation('+');
     if (operation != nullptr) {
@@ -94,12 +85,12 @@ int main() {
         cout << "7 - 3 = " << operation(7, 3) << endl;
     }
 
-    float* dynamicPtr = new float(20.84f); // Выделяем память и задаем значение.
+    float* dynamicPtr = new float(15.5f);
     cout << "Адрес динамической переменной: " << dynamicPtr << endl;
     cout << "Значение динамической переменной: " << *dynamicPtr << endl;
 
-    delete dynamicPtr; // Освобождаем выделенную память.
-    dynamicPtr = nullptr; // Убираем висячий указатель.
+    delete dynamicPtr;
+    dynamicPtr = nullptr;
     cout << "Динамическая память освобождена." << endl;
 
     return 0;
