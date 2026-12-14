@@ -1,5 +1,4 @@
-#ifndef SETTINGS_H
-#define SETTINGS_H
+#pragma once
 
 #include <map>
 #include <string>
@@ -13,5 +12,3 @@ public:
     static std::string Get(const std::string& key);
     static void Print();
 };
-
-#endif

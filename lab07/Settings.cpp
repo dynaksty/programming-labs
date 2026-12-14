@@ -1,7 +1,6 @@
 #include "Settings.h"
 #include <iostream>
 
-// Статическое поле принадлежит классу, а не отдельному объекту.
 std::map<std::string, std::string> Settings::settings;
 
 void Settings::Add(const std::string& key, const std::string& value) {
@@ -13,7 +12,7 @@ std::string Settings::Get(const std::string& key) {
     if (it != settings.end()) {
         return it->second;
     }
-    return ""; // Если ключ отсутствует, возвращаем пустую строку.
+    return "";
 }
 
 void Settings::Print() {

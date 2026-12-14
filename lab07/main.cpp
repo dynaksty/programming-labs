@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <stdexcept>
 #include <regex>
 #include <codecvt>
 #include <locale>
@@ -15,31 +16,27 @@
 
 using namespace std;
 
-// UTF-32 позволяет работать с символами, а не отдельными байтами UTF-8.
 void StringTask(const string& input) {
     wstring_convert<codecvt_utf8<char32_t>, char32_t> converter;
     try {
-        u32string chars = converter.from_bytes(input);
-
-        cout << "Подстрока со 2-го по 4-й символ: ";
-        if (chars.size() >= 2) {
-            cout << converter.to_bytes(chars.substr(1, 3));
+        u32string text = converter.from_bytes(input);
+        u32string part;
+        if (text.size() >= 2) {
+            part = text.substr(1, 3);
         }
-        cout << endl;
+        cout << "Подстрока со 2-го по 4-й символ: " << converter.to_bytes(part) << endl;
 
-        size_t pos = chars.find(U'a');
-        if (pos != u32string::npos) {
-            cout << "Индекс первого вхождения a: " << pos << endl;
-        } else {
+        size_t index = text.find(U"a");
+        if (index == u32string::npos) {
             cout << "Символа a не найдено" << endl;
+        } else {
+            cout << "Индекс первого вхождения a: " << index << endl;
         }
     } catch (const range_error&) {
         cout << "Некорректная кодировка строки." << endl;
     }
 }
 
-// Проверяем имя: 2–32 буквы русского или английского алфавита,
-// первая обязательно заглавная.
 bool IsValidName(const string& name) {
     wstring_convert<codecvt_utf8<wchar_t>> converter;
     const wregex namePattern(L"^[A-ZА-ЯЁ][A-Za-zА-Яа-яЁё]{1,31}$");
@@ -85,14 +82,12 @@ void CircleTask() {
         return;
     }
 
-    // Сначала выводим длину без округления до трех знаков.
     cout << "Длина окружности: " << setprecision(15) << length << endl;
     cout << "Длина с точностью до 3 знаков: "
          << fixed << setprecision(3) << length << endl;
     cout << defaultfloat << setprecision(6);
 }
 
-// Функция вывода вектора.
 void PrintVector(const vector<float>& values) {
     for (float value : values) {
         cout << value << ' ';
@@ -113,7 +108,6 @@ void VectorAndSettingsTask() {
     cout << "Исходный вектор: ";
     PrintVector(values);
 
-    // Вставляем между третьим и четвертым элементами (индекс 3).
     values.insert(values.begin() + 3, 9.9f);
     cout << "После вставки: ";
     PrintVector(values);
@@ -122,7 +116,6 @@ void VectorAndSettingsTask() {
     cout << "После удаления последнего элемента: ";
     PrintVector(values);
 
-    // Первоначальная проверка через экземпляр класса.
     /*
     Settings settings;
     settings.Add("language", "Russian");
@@ -131,7 +124,6 @@ void VectorAndSettingsTask() {
     settings.Print();
     */
 
-    // После перехода на static объект больше не требуется.
     Settings::Add("language", "Russian");
     Settings::Add("theme", "dark");
     Settings::Add("volume", "80");
@@ -141,7 +133,6 @@ void VectorAndSettingsTask() {
     Settings::Print();
 }
 
-// Цикл работы с текстовым файлом.
 void FileTask() {
     cout << "\n--- Задание 3. Работа с файлом ---" << endl;
     const string filename = "notes.txt";
@@ -156,7 +147,6 @@ void FileTask() {
         }
 
         if (line == "read") {
-            // Если файл отсутствует, создаем пустой, не стирая существующий.
             ofstream create(filename, ios::app);
             if (!create) {
                 cout << "Не удалось открыть файл." << endl;
@@ -230,7 +220,6 @@ int main() {
     cout << "\n--- Задание 3. Длина окружности ---" << endl;
     CircleTask();
 
-    // Задание 4 выполняем перед файловым циклом, чтобы exit завершал программу.
     VectorAndSettingsTask();
     FileTask();
 
