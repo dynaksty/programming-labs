@@ -1,9 +1,7 @@
-#ifndef BIRTH_YEAR_EXCEPTION_H
-#define BIRTH_YEAR_EXCEPTION_H
+#pragma once
 
 #include <exception>
 
-// Коды ошибок, связанные с вводом года рождения.
 enum class BirthYearError {
     NEGATIVE,
     TOO_OLD,
@@ -20,5 +18,3 @@ public:
     BirthYearError GetCode() const;
     const char* what() const noexcept override;
 };
-
-#endif

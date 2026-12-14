@@ -10,7 +10,6 @@
 
 using namespace std;
 
-// Проверяем, что пользователь ввел именно целое число.
 bool ReadInteger(int& number) {
     string input;
     if (!(cin >> input)) {
@@ -22,7 +21,6 @@ bool ReadInteger(int& number) {
     return (stream >> number) && !(stream >> extra);
 }
 
-// Получаем текущий год из системного времени.
 int GetCurrentYear() {
     time_t now = time(nullptr);
     const tm* local = localtime(&now);
@@ -32,9 +30,7 @@ int GetCurrentYear() {
     return local->tm_year + 1900;
 }
 
-// Проверка года рождения с использованием собственного исключения.
 void CheckBirthYear(int year, int currentYear) {
-    // Отрицательный год проверяем первым: он тоже меньше 1850.
     if (year < 0) {
         throw BirthYearException(BirthYearError::NEGATIVE);
     }
@@ -51,12 +47,11 @@ int main() {
     SetConsoleOutputCP(CP_UTF8);
 #endif
 
-    // Задания 1–2. Вывод числа в текстовом виде и обработка исключения.
     cout << "Введите число 1, 2 или 3: ";
     try {
         int number;
         if (!ReadInteger(number)) {
-            throw invalid_argument("Некорректное значение");
+            throw "Некорректное значение";
         }
 
         switch (number) {
@@ -70,13 +65,12 @@ int main() {
                 cout << "Три" << endl;
                 break;
             default:
-                throw invalid_argument("Некорректное значение");
+                throw "Некорректное значение";
         }
-    } catch (const invalid_argument& error) {
-        cout << error.what() << endl;
+    } catch (const char* message) {
+        cout << message << endl;
     }
 
-    // Задания 3–8. Проверка года рождения и собственный класс исключений.
     cout << "Введите год своего рождения: ";
     try {
         int year;
