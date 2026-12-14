@@ -8,40 +8,31 @@
 
 using namespace std;
 
-// Вывод всех полей объекта через геттеры.
-void PrintWeapon(const Weapon& weapon) {
-    cout << "Название: " << weapon.GetName()
-         << ", урон: " << weapon.GetDamage()
-         << ", вес: " << weapon.GetWeight() << endl;
-}
-
 int main() {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
 #endif
 
-    // Задание 1. Конструкторы.
     cout << "--- Задание 1. Конструкторы ---" << endl;
     Weapon sword;
     Weapon axe("Топор", 25, 5.0);
-    PrintWeapon(sword);
-    PrintWeapon(axe);
+    sword.Print();
+    axe.Print();
 
-    // Задание 2. Деструктор, методы и перегрузка.
     cout << "\n--- Задание 2. Деструктор и методы ---" << endl;
     {
         Weapon bow("Лук", 15, 1.5);
-        PrintWeapon(bow);
+        bow.Print();
 
         Weapon* hammer = new Weapon("Молот", 40, 8.0);
-        PrintWeapon(*hammer);
+        hammer->Print();
 
         cout << "Удаление динамического объекта:" << endl;
-        delete hammer; // Деструктор вызывается при delete.
+        delete hammer;
         hammer = nullptr;
 
         cout << "Выход из блока: удаление обычного объекта." << endl;
-    } // Деструктор bow вызывается автоматически.
+    }
 
     cout << boolalpha;
     cout << "Топор слишком тяжелый при лимите 3: "
@@ -55,11 +46,9 @@ int main() {
          << axe.TotalWeight(sword) << endl;
     cout << "Вес топора + 3: " << axe.TotalWeight(3.0) << endl;
 
-    // Задание 3. Определения классов и реализации вынесены в .h и .cpp.
-    cout << "\n--- Задание 3. Разделение на файлы ---" << endl;
-    cout << "Классы подключены через заголовочные файлы." << endl;
+    cout << "\n--- Задание 3. Метод из Weapon.cpp ---" << endl;
+    axe.Print();
 
-    // Задание 4. Инкапсуляция, дружественный класс и статические методы.
     cout << "\n--- Задание 4. Геттеры, сеттер, friend и static ---" << endl;
     cout << "Название: " << axe.GetName() << endl;
     cout << "Урон до изменения: " << axe.GetDamage() << endl;
@@ -78,5 +67,5 @@ int main() {
 
     cout << "Количество вызовов MyMath: " << MyMath::GetCallCount() << endl;
 
-    return 0; // Деструкторы axe и sword вызываются в конце main.
+    return 0;
 }

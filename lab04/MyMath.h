@@ -1,5 +1,4 @@
-#ifndef MYMATH_H
-#define MYMATH_H
+#pragma once
 
 class MyMath {
 private:
@@ -11,8 +10,5 @@ public:
     static double Mult(double a, double b);
     static double Div(double a, double b);
 
-    // Получение счетчика не увеличивает его.
     static int GetCallCount();
 };
-
-#endif

@@ -1,18 +1,20 @@
 #include "Weapon.h"
 #include <iostream>
 
-// Конструктор с параметрами и списком инициализации.
 Weapon::Weapon(const std::string& name, int damage, double weight)
     : name(name), damage(damage), weight(weight) {
 }
 
-// Делегирующий конструктор с параметрами по умолчанию.
 Weapon::Weapon() : Weapon("Меч", 10, 2.5) {
 }
 
-// Деструктор выводит данные удаляемого объекта.
 Weapon::~Weapon() {
-    std::cout << "Удаляется оружие: " << name
+    std::cout << "Удаляется оружие: ";
+    Print();
+}
+
+void Weapon::Print() const {
+    std::cout << "Название: " << name
               << ", урон: " << damage
               << ", вес: " << weight << std::endl;
 }

@@ -1,7 +1,6 @@
 #include "MyMath.h"
 #include <stdexcept>
 
-// Общее для класса статическое поле.
 int MyMath::callCount = 0;
 
 double MyMath::Add(double a, double b) {

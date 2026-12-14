@@ -1,5 +1,4 @@
-#ifndef WEAPON_H
-#define WEAPON_H
+#pragma once
 
 #include <string>
 
@@ -11,26 +10,21 @@ private:
     int damage;
     double weight;
 
-    // Класс Characteristic имеет доступ к закрытым полям Weapon.
     friend class Characteristic;
 
 public:
     Weapon(const std::string& name, int damage, double weight);
     Weapon();
     ~Weapon();
+    void Print() const;
 
-    // Геттеры и сеттер урона.
     const std::string& GetName() const;
     int GetDamage() const;
     double GetWeight() const;
     void SetDamage(int newDamage);
 
-    // true означает, что оружие слишком тяжелое.
     bool IsTooHeavy(double maxWeight) const;
 
-    // Перегруженные методы расчета суммарного веса.
     double TotalWeight(const Weapon& other) const;
     double TotalWeight(double otherWeight) const;
 };
-
-#endif
