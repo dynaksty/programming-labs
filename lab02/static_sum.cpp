@@ -5,7 +5,6 @@ using namespace std;
 
 namespace lab {
     void printStaticSum(int number) {
-        // Инициализируется один раз и сохраняет значение между вызовами.
         static int previous = 0;
         cout << number << " + " << previous << " = "
              << number + previous << endl;

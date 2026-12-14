@@ -1,17 +1,15 @@
 #include <iostream>
-#include <limits>
+#include <sstream>
+#include <string>
 #include "static_sum.h"
 #ifdef _WIN32
-#define NOMINMAX // Не допускаем конфликта с numeric_limits::max().
 #include <windows.h>
 #endif
 
 using namespace std;
 
-// Макрос суммы двух чисел. Скобки сохраняют приоритет операций.
 #define SUM(a, b) ((a) + (b))
 
-// Сумма целых чисел от 1 до n. Для n <= 0 возвращаем 0.
 long long sumTo(int n = 1) {
     long long result = 0;
     for (long long i = 1; i <= n; ++i) {
@@ -20,7 +18,6 @@ long long sumTo(int n = 1) {
     return result;
 }
 
-// Возвращаем два результата через ссылки.
 void sumAndProduct(int a, int b, int& sum, int& product) {
     sum = a + b;
     product = a * b;
@@ -31,11 +28,15 @@ int main() {
     SetConsoleOutputCP(CP_UTF8);
 #endif
 
-    // Часть 1. Ввод, условия и switch-case.
     cout << "--- Задание 1 ---\n";
     double a, b;
-    cout << "Введите два числа: ";
-    if (!(cin >> a >> b)) {
+    cout << "Введите первое число: ";
+    if (!(cin >> a)) {
+        cout << "Ошибка ввода чисел.\n";
+        return 1;
+    }
+    cout << "Введите второе число: ";
+    if (!(cin >> b)) {
         cout << "Ошибка ввода чисел.\n";
         return 1;
     }
@@ -47,7 +48,6 @@ int main() {
         return 1;
     }
 
-    // Первоначальный вариант с условным оператором if-else.
     /*
     if (operation == '+') {
         cout << "Результат: " << a + b << endl;
@@ -66,7 +66,6 @@ int main() {
     }
     */
 
-    // Тот же алгоритм с использованием switch-case.
     switch (operation) {
         case '+':
             cout << "Результат: " << a + b << endl;
@@ -88,30 +87,31 @@ int main() {
             cout << "Неизвестная операция." << endl;
     }
 
-    // Часть 2. Циклы и одномерные массивы.
     cout << "\n--- Задание 2 ---\n";
     int n;
     while (true) {
         cout << "Введите целое положительное число: ";
-        if (cin >> n) {
-            if (n > 0) {
-                break;
-            }
-        } else {
-            if (cin.eof()) {
-                return 1;
-            }
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        string input;
+        if (!(cin >> input)) {
+            return 1;
+        }
+        istringstream stream(input);
+        char extra;
+        if (stream >> n && !(stream >> extra) && n > 0) {
+            break;
         }
         cout << "Нужно ввести положительное целое число.\n";
     }
 
     long long total = 0;
     for (long long i = 1; i <= n; ++i) {
+        if (i > 1) {
+            cout << " + ";
+        }
+        cout << i;
         total += i;
     }
-    cout << "Сумма от 1 до " << n << ": " << total << endl;
+    cout << " = " << total << endl;
 
     int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
     cout << "Массив: ";
@@ -136,23 +136,18 @@ int main() {
     }
     cout << "Сумма элементов с нечетными индексами: " << oddSum << endl;
 
-    // Часть 3. Двумерные массивы, ссылки, функции и область видимости.
     cout << "\n--- Задание 3 ---\n";
     int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}};
     int matrixSum = 0;
+    int columnSums[3] = {0, 0, 0};
     for (int i = 0; i < 2; ++i) {
         for (int j = 0; j < 3; ++j) {
             matrixSum += matrix[i][j];
+            columnSums[j] += matrix[i][j];
         }
     }
     cout << "Сумма элементов матрицы: " << matrixSum << endl;
 
-    int columnSums[3] = {0, 0, 0};
-    for (int j = 0; j < 3; ++j) {
-        for (int i = 0; i < 2; ++i) {
-            columnSums[j] += matrix[i][j];
-        }
-    }
     cout << "Суммы столбцов: ";
     for (int j = 0; j < 3; ++j) {
         cout << columnSums[j] << ' ';
@@ -184,13 +179,10 @@ int main() {
         cout << "outside = " << outside << ", inside = " << inside << endl;
     }
 
-    // При обычной сборке эта строка отключена, чтобы программа работала.
-    // Для проверки ошибки области видимости: make scope-check.
 #ifdef CHECK_SCOPE_ERROR
-    cout << inside << endl; // Ошибка: inside объявлена только внутри цикла.
+    cout << inside << endl;
 #endif
 
-    // Часть 4. Статическая переменная, пространство имен и макрос.
     cout << "\n--- Задание 4 ---\n";
     lab::printStaticSum(5);
     lab::printStaticSum(10);
