@@ -2,9 +2,6 @@
 #include <sstream>
 #include <string>
 #include "static_sum.h"
-#ifdef _WIN32
-#include <windows.h>
-#endif
 
 using namespace std;
 
@@ -24,10 +21,6 @@ void sumAndProduct(int a, int b, int& sum, int& product) {
 }
 
 int main() {
-#ifdef _WIN32
-    SetConsoleOutputCP(CP_UTF8);
-#endif
-
     cout << "--- Задание 1 ---\n";
     double a, b;
     cout << "Введите первое число: ";
