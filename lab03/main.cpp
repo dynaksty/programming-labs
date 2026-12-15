@@ -1,7 +1,4 @@
 #include <iostream>
-#ifdef _WIN32
-#include <windows.h>
-#endif
 
 using namespace std;
 
@@ -34,10 +31,6 @@ Operation getOperation(char sign) {
 }
 
 int main() {
-#ifdef _WIN32
-    SetConsoleOutputCP(CP_UTF8);
-#endif
-
     cout << "--- Задание 1 ---\n";
 
     int value = 25;
