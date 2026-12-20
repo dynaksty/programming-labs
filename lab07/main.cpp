@@ -1,0 +1,219 @@
+#include <iostream>
+#include <string>
+#include <stdexcept>
+#include <regex>
+#include <codecvt>
+#include <locale>
+#include <cmath>
+#include <iomanip>
+#include <sstream>
+#include <fstream>
+#include <vector>
+#include "Settings.h"
+
+using namespace std;
+
+void StringTask(const string& input) {
+    wstring_convert<codecvt_utf8<char32_t>, char32_t> converter;
+    try {
+        u32string text = converter.from_bytes(input);
+        u32string part;
+        if (text.size() >= 2) {
+            part = text.substr(1, 3);
+        }
+        cout << "Подстрока со 2-го по 4-й символ: " << converter.to_bytes(part) << endl;
+
+        size_t index = text.find(U"a");
+        if (index == u32string::npos) {
+            cout << "Символа a не найдено" << endl;
+        } else {
+            cout << "Индекс первого вхождения a: " << index << endl;
+        }
+    } catch (const range_error&) {
+        cout << "Некорректная кодировка строки." << endl;
+    }
+}
+
+bool IsValidName(const string& name) {
+    wstring_convert<codecvt_utf8<wchar_t>> converter;
+    const wregex namePattern(L"^[A-ZА-ЯЁ][A-Za-zА-Яа-яЁё]{1,31}$");
+    try {
+        return regex_match(converter.from_bytes(name), namePattern);
+    } catch (const range_error&) {
+        return false;
+    }
+}
+
+void PrintEmails() {
+    string text = "Напишите на student@example.com, teacher@university.ru "
+                  "или help+lab@sub.example.org.";
+    const regex emailPattern(R"([A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,})");
+
+    cout << "Найденные e-mail адреса:" << endl;
+    for (sregex_iterator it(text.begin(), text.end(), emailPattern), end;
+         it != end; ++it) {
+        cout << it->str() << endl;
+    }
+}
+
+void CircleTask() {
+    cout << "Введите радиус окружности: ";
+    string input;
+    if (!getline(cin, input)) {
+        return;
+    }
+
+    istringstream stream(input);
+    double radius;
+    char extra;
+    if (!(stream >> radius) || (stream >> extra) ||
+        !isfinite(radius) || radius < 0) {
+        cout << "Некорректный радиус." << endl;
+        return;
+    }
+
+    const double pi = acos(-1.0);
+    const double length = 2 * pi * radius;
+    if (!isfinite(length)) {
+        cout << "Слишком большой радиус." << endl;
+        return;
+    }
+
+    cout << "Длина окружности: " << setprecision(15) << length << endl;
+    cout << "Длина с точностью до 3 знаков: "
+         << fixed << setprecision(3) << length << endl;
+    cout << defaultfloat << setprecision(6);
+}
+
+void PrintVector(const vector<float>& values) {
+    for (float value : values) {
+        cout << value << ' ';
+    }
+    cout << endl;
+}
+
+void VectorAndSettingsTask() {
+    cout << "\n--- Задание 4. Вектор и Map ---" << endl;
+
+    vector<float> values;
+    values.push_back(1.1f);
+    values.push_back(2.2f);
+    values.push_back(3.3f);
+    values.push_back(4.4f);
+    values.push_back(5.5f);
+
+    cout << "Исходный вектор: ";
+    PrintVector(values);
+
+    values.insert(values.begin() + 3, 9.9f);
+    cout << "После вставки: ";
+    PrintVector(values);
+
+    values.pop_back();
+    cout << "После удаления последнего элемента: ";
+    PrintVector(values);
+
+    /*
+    Settings settings;
+    settings.Add("language", "Russian");
+    settings.Add("theme", "dark");
+    cout << settings.Get("theme") << endl;
+    settings.Print();
+    */
+
+    Settings::Add("language", "Russian");
+    Settings::Add("theme", "dark");
+    Settings::Add("volume", "80");
+
+    cout << "Значение theme: " << Settings::Get("theme") << endl;
+    cout << "Содержимое Map:" << endl;
+    Settings::Print();
+}
+
+void FileTask() {
+    cout << "\n--- Задание 3. Работа с файлом ---" << endl;
+    const string filename = "notes.txt";
+
+    cout << "Команды: read — читать, erase — очистить, exit — выйти." << endl;
+    while (true) {
+        cout << "Введите строку: ";
+        string line;
+
+        if (!getline(cin, line) || line == "exit") {
+            break;
+        }
+
+        if (line == "read") {
+            ofstream create(filename, ios::app);
+            if (!create) {
+                cout << "Не удалось открыть файл." << endl;
+                continue;
+            }
+            create.close();
+
+            ifstream file(filename);
+            if (!file) {
+                cout << "Не удалось прочитать файл." << endl;
+                continue;
+            }
+
+            cout << "Содержимое файла:" << endl;
+            string saved;
+            while (getline(file, saved)) {
+                cout << saved << endl;
+            }
+        } else if (line == "erase") {
+            ofstream file(filename, ios::trunc);
+            if (file) {
+                cout << "Файл очищен." << endl;
+            } else {
+                cout << "Не удалось очистить файл." << endl;
+            }
+        } else {
+            ofstream file(filename, ios::app);
+            if (!file) {
+                cout << "Не удалось открыть файл." << endl;
+                continue;
+            }
+            file << line << '\n';
+            file.close();
+            if (file) {
+                cout << "Строка записана." << endl;
+            } else {
+                cout << "Ошибка записи." << endl;
+            }
+        }
+    }
+}
+
+int main() {
+    cout << "--- Задание 1. Строки ---" << endl;
+    cout << "Введите строку: ";
+    string input;
+    if (!getline(cin, input)) {
+        return 0;
+    }
+    StringTask(input);
+
+    cout << "\n--- Задание 2. Регулярные выражения ---" << endl;
+    cout << "Введите свое имя: ";
+    string name;
+    if (!getline(cin, name)) {
+        return 0;
+    }
+
+    if (IsValidName(name)) {
+        cout << "Имя корректно." << endl;
+    } else {
+        cout << "Имя некорректно." << endl;
+    }
+    PrintEmails();
+
+    cout << "\n--- Задание 3. Длина окружности ---" << endl;
+    CircleTask();
+
+    VectorAndSettingsTask();
+    FileTask();
+
+    return 0;
+}
